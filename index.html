@@ -304,6 +304,36 @@
       color: var(--blue-interactive);
     }
 
+    /* Copy Email Button */
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--gray-peltigera-light);
+      color: var(--blue-primary);
+      border: 2px solid var(--blue-primary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-email-btn:hover {
+      background-color: var(--blue-tint-hover);
+      color: var(--blue-interactive);
+      border-color: var(--blue-interactive);
+    }
+
+    .copy-email-btn.copied {
+      background-color: var(--status-success);
+      border-color: var(--status-success);
+      color: #FFFFFF;
+    }
+
     /* Dark Footer (matching arctic-biota.css .site-footer) */
     .site-footer {
       margin-top: auto;
@@ -438,7 +468,9 @@
         <div class="about-content">
           <p>
             For any questions, access requests, or technical inquiries, please write to the administrator: 
-            <a href="mailto:islingsup@google.com"><strong>islingsup@google.com</strong></a>
+            <button type="button" class="copy-email-btn" data-email="islingsup@gmail.com" onclick="copyAdminEmail(this)" title="Click to copy email">
+              <span>islingsup@gmail.com</span>
+            </button>
           </p>
         </div>
       </fieldset>
@@ -451,7 +483,7 @@
         <strong>SISBI</strong> — System Infrastructure Solutions for Biological Institutions
       </div>
       <div>
-        Emergency Admin Contact: <a href="mailto:islingsup@gmail.com">islingsup@gmail.com</a>
+        Admin Contact: <span style="font-family: ui-monospace, monospace; color: #FFFFFF;">islingsup@gmail.com</span>
       </div>
     </div>
   </footer>
@@ -482,8 +514,35 @@
         mainLink.textContent = 'Server Unavailable';
       }
     }
-
     document.querySelectorAll('.project-card[data-url]').forEach(checkServer);
+
+    function copyAdminEmail(btn) {
+      const email = btn.dataset.email;
+      const label = btn.querySelector('span');
+      
+      const showSuccess = () => {
+        btn.classList.add('copied');
+        label.textContent = 'Copied: ' + email;
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          label.textContent = email;
+        }, 2200);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showSuccess);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = email;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showSuccess();
+      }
+    }
   </script>
 </body>
 </html>
