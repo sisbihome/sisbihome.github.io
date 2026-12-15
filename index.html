@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зонтичный проект — Точка входа</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #3b82f6;
+        --ok-bg: #064e3b;
+        --ok-text: #a7f3d0;
+        --err-bg: #7f1d1d;
+        --err-text: #fecaca;
+        --warn-bg: #78350f;
+        --warn-text: #fde68a;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.5rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+    main { width: 100%; max-width: 720px; }
+    header { margin-bottom: 2.5rem; }
+    h1 { font-size: 1.85rem; margin-bottom: 0.75rem; line-height: 1.2; }
+    .about { color: var(--muted); font-size: 1rem; }
+    
+    .projects { display: grid; gap: 1.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .card-title { font-size: 1.25rem; font-weight: 600; }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .badge.online { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.offline { background: var(--err-bg); color: var(--err-text); }
+    
+    .card-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+    
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn.disabled {
+      background: var(--border);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .alert {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-size: 0.9rem;
+    }
+    .alert.visible { display: block; }
+    .alert a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Название зонтичного проекта</h1>
+      <p class="about">
+        Единый информационный портал и точка доступа к научным базам данных. 
+        Если основной сервер временно недоступен из-за технических работ или проблем со связью, 
+        здесь автоматически появятся актуальный статус и ссылки на резервные зеркала.
+      </p>
+    </header>
+
+    <section class="projects">
+      <!-- ПРОЕКТ 1 -->
+      <article class="card" data-url="https://example.com">
+        <div class="card-header">
+          <h2 class="card-title">Первый научный проект</h2>
+          <span class="badge">Проверка связи...</span>
+        </div>
+        <p class="card-desc">
+          Краткое описание первой информационной системы, какие данные в ней хранятся и для кого она предназначена.
+        </p>
+        <a href="https://example.com" class="btn main-link" target="_blank" rel="noopener">Перейти к проекту →</a>
+        
+        <div class="alert">
+          <strong>Сервер временно недоступен.</strong> Ведутся плановые работы или отсутствует связь с узлом. 
+          Пожалуйста, подождите 15–30 минут или воспользуйтесь <a href="https://example.org" target="_blank" rel="noopener">резервным сервером</a>.
+        </div>
+      </article>
+
+      <!-- ПРОЕКТ 2 -->
+      <article class="card" data-url="https://example.org">
+        <div class="card-header">
+          <h2 class="card-title">Второй научный проект</h2>
+          <span class="badge">Проверка связи...</span>
+        </div>
+        <p class="card-desc">
+          Краткое описание второго ресурса, базы наблюдений, таксономического каталога или картографического модуля.
+        </p>
+        <a href="https://example.org" class="btn main-link" target="_blank" rel="noopener">Перейти к проекту →</a>
+        
+        <div class="alert">
+          <strong>Сервер временно недоступен.</strong> Узел не отвечает на запросы. 
+          Вы можете перейти на <a href="https://example.org" target="_blank" rel="noopener">резервное зеркало</a> или повторить попытку позже.
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Экстренная связь с администратором: <a href="mailto:admin@example.com" style="color: inherit;">admin@example.com</a>
+    </footer>
+  </main>
+
+  <script>
+    async function checkServer(card) {
+      const url = card.dataset.url;
+      const badge = card.querySelector('.badge');
+      const alertBox = card.querySelector('.alert');
+      const mainLink = card.querySelector('.main-link');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000); // Таймаут 5 секунд
+
+      try {
+        // Добавляем случайный параметр, чтобы браузер не брал ответ из кэша
+        const pingUrl = url + (url.includes('?') ? '&' : '?') + '_ping=' + Date.now();
+        await fetch(pingUrl, { mode: 'no-cors', signal: controller.signal, cache: 'no-store' });
+        
+        clearTimeout(timeoutId);
+        badge.textContent = 'Доступен';
+        badge.classList.add('online');
+      } catch (error) {
+        clearTimeout(timeoutId);
+        badge.textContent = 'Недоступен';
+        badge.classList.add('offline');
+        alertBox.classList.add('visible');
+        mainLink.classList.add('disabled');
+        mainLink.textContent = 'Основной сервер недоступен';
+      }
+    }
+
+    document.querySelectorAll('.card[data-url]').forEach(checkServer);
+  </script>
+</body>
+</html>
+
