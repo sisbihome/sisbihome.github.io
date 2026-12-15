@@ -1,185 +1,460 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Зонтичный проект — Точка входа</title>
+  <title>SISBI — Entry Point & System Status</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --err-bg: #fee2e2;
-      --err-text: #991b1b;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
+      color-scheme: light;
+      /* ARCTIC BIOTA UI v2.0 Palette */
+      --bg-page: #FFFFFF;
+      --gray-peltigera-light: #F1F5F8;
+      --blue-primary: #2E5E99;
+      --blue-interactive: #1A314A;
+      --blue-tint-hover: #EAF1F8;
+      --dark-dermatocarpon: #1C1E22;
+      --gray-peltigera-dark: #5C6B7D;
+      --gray-peltigera-base: #B8C4D0;
+      --gray-disabled-text: #8D99A6;
+      --status-success: #1F6E4A;
+      --status-warning: #D96214;
+      --status-warning-bg: #FFF7ED;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f8fafc;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #3b82f6;
-        --ok-bg: #064e3b;
-        --ok-text: #a7f3d0;
-        --err-bg: #7f1d1d;
-        --err-text: #fecaca;
-        --warn-bg: #78350f;
-        --warn-text: #fde68a;
-      }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2.5rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--dark-dermatocarpon);
+      line-height: 1.55;
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
     }
-    main { width: 100%; max-width: 720px; }
-    header { margin-bottom: 2.5rem; }
-    h1 { font-size: 1.85rem; margin-bottom: 0.75rem; line-height: 1.2; }
-    .about { color: var(--muted); font-size: 1rem; }
-    
-    .projects { display: grid; gap: 1.5rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+      flex: 1;
+    }
+
+    /* Top Navigation Bar (matching L.II HOME header) */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .site-brand {
+      color: var(--blue-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .site-nav a {
+      color: var(--blue-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--blue-interactive);
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray-peltigera-dark);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--blue-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-page);
+      border: 2px solid var(--blue-primary);
+      border-radius: 8px;
       padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
     }
+
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
     }
-    .card-title { font-size: 1.25rem; font-weight: 600; }
-    .badge {
-      font-size: 0.8rem;
+
+    .card-title {
+      font-size: 1.25rem;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      color: var(--blue-primary);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
       border-radius: 999px;
       white-space: nowrap;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-    .badge.online { background: var(--ok-bg); color: var(--ok-text); }
-    .badge.offline { background: var(--err-bg); color: var(--err-text); }
-    
-    .card-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
-    
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-    .btn:hover { opacity: 0.9; }
-    .btn.disabled {
-      background: var(--border);
-      color: var(--muted);
-      pointer-events: none;
+      background-color: var(--gray-peltigera-light);
+      color: var(--gray-peltigera-dark);
     }
 
+    .badge.online {
+      background-color: var(--status-success);
+      color: #FFFFFF;
+    }
+
+    .badge.offline {
+      background-color: var(--status-warning);
+      color: #FFFFFF;
+    }
+
+    .card-desc {
+      color: var(--dark-dermatocarpon);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Buttons (strictly matching arctic-biota.css) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0 18px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+      border: 2px solid var(--blue-primary);
+    }
+
+    .btn-primary:hover:not(.disabled) {
+      background-color: var(--blue-interactive);
+      border-color: var(--blue-interactive);
+      color: #FFFFFF;
+    }
+
+    .btn-outlined {
+      background-color: transparent;
+      color: var(--blue-primary);
+      border: 2px solid var(--blue-primary);
+    }
+
+    .btn-outlined:hover {
+      background-color: var(--blue-tint-hover);
+      color: var(--blue-interactive);
+      border-color: var(--blue-interactive);
+    }
+
+    .btn.disabled {
+      background-color: var(--gray-peltigera-light);
+      border-color: var(--gray-peltigera-light);
+      color: var(--gray-disabled-text);
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    /* Warning Alert Box */
     .alert {
       display: none;
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 8px;
-      background: var(--err-bg);
-      color: var(--err-text);
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      background-color: var(--status-warning-bg);
+      border: 2px solid var(--status-warning);
+      color: var(--dark-dermatocarpon);
       font-size: 0.9rem;
     }
-    .alert.visible { display: block; }
-    .alert a { color: inherit; font-weight: 600; text-decoration: underline; }
 
-    footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    .alert.visible {
+      display: block;
+    }
+
+    .alert strong {
+      color: var(--status-warning);
+    }
+
+    .alert a {
+      color: var(--blue-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .alert a:hover {
+      color: var(--blue-interactive);
+    }
+
+    /* Framed Fieldset Section (matching L.II Project Overview) */
+    .overview-section {
+      margin-bottom: 2rem;
+    }
+
+    fieldset.home-info-fieldset {
+      border: 2px solid var(--blue-primary);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem 1.5rem;
+      background-color: var(--bg-page);
+    }
+
+    legend.home-info-legend {
+      color: var(--blue-primary);
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 0 0.6rem;
+    }
+
+    .about-content p {
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    .about-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-list {
+      margin: 0.75rem 0 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .about-sublist {
+      margin: 0.45rem 0 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      color: var(--gray-peltigera-dark);
+      font-size: 0.9rem;
+    }
+
+    .about-content a {
+      color: var(--blue-primary);
+      text-decoration: underline;
+    }
+
+    .about-content a:hover {
+      color: var(--blue-interactive);
+    }
+
+    /* Dark Footer (matching arctic-biota.css .site-footer) */
+    .site-footer {
+      margin-top: auto;
+      padding: 2rem 0;
+      background-color: var(--dark-dermatocarpon);
+      border-top: 3px solid var(--blue-interactive);
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #FFFFFF;
+    }
+
+    .site-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .site-footer-copy {
+      color: var(--gray-peltigera-base);
+    }
+
+    .site-footer a {
+      color: var(--gray-peltigera-base);
+      text-decoration: underline;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper {
+        padding: 1rem 0.75rem 2rem;
+      }
+      fieldset.home-info-fieldset {
+        padding: 0.9rem 1rem 1.15rem;
+      }
+      legend.home-info-legend {
+        font-size: 1.05rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>SISBI</h1>
-      <p class="about">
-RU:
-
-Проект системных инфраструктурных решений для биологических институций (рабочее название – SISBI (system infrastructure solutions for biological institutions)).
-
-О проекте
-Суть проекта SISBI в том чтобы создать и обеспечить бесперебойную и долговременную работу самоподдерживающегося комплекса сервисов необходимого для соответствующего современным вызовам функционирования биологических институций таких как коллекции, лаборатории и группы по изучению регионального биоразнообразия и глобальной таксономии, мониторинговые проекты, природоохранные организации, краснокнижные проекты – без привязки к стране, региону, организации.
-Сейчас SISBI состоит из:
-
-Сервис полного цикла работы со структурированными данными (импорт\ввод\правка данных, связывание контента, хранение, представления), например L.II: используется в 6 организациях (SMR (Самара); KPABG, INEP, KAND (Мурманская область), PZV (Карелия), SYKO (Сыктывкар), JCUCC (США)) : https://kpabg.ru
-Кол-во активных биологических коллекций: 21
-Кол-во активных исследователей-пользователей: 30
-Об L. можно прочитать на странице проекта ( https://kpabg.ru/#about ), или в статье о более ранних стадиях развития (в виде CRIS): https://www.researchgate.net/publication/335702937_CRIS_-_service_for_input_storage_and_analysis_of_the_biodiversity_data_of_the_cryptogams
-
-Сервис работы с неструктурированными данными (тексты, ключи, локальные биоты), например такой как Keys & Biotas (BiKe см. ниже).
-Вторая часть проекта SISBI (неструктурированные данные) реализована в виде BiKe ( https://baumbike.org/ ). Сейчас идет наполнение контентом одной региональной лихенобиоты и ключей по лишайникам.
-      </p>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <a href="#" class="site-brand">SISBI HOME</a>
+      <nav class="site-nav">
+        <a href="#services">Services</a>
+        <a href="#about">About SISBI</a>
+        <a href="#contacts">Contacts</a>
+      </nav>
     </header>
 
-    <section class="projects">
-      <!-- ПРОЕКТ 1 -->
-      <article class="card" data-url="https://example.com">
-        <div class="card-header">
-          <h2 class="card-title">Первый научный проект</h2>
-          <span class="badge">Проверка связи...</span>
-        </div>
-        <p class="card-desc">
-          Краткое описание первой информационной системы, какие данные в ней хранятся и для кого она предназначена.
-        </p>
-        <a href="https://example.com" class="btn main-link" target="_blank" rel="noopener">Перейти к проекту →</a>
-        
-        <div class="alert">
-          <strong>Сервер временно недоступен.</strong> Ведутся плановые работы или отсутствует связь с узлом. 
-          Пожалуйста, подождите 15–30 минут или воспользуйтесь <a href="https://example.org" target="_blank" rel="noopener">резервным сервером</a>.
-        </div>
-      </article>
+    <section id="services">
+      <div class="section-eyebrow">Infrastructure Dashboard</div>
+      <h1 class="section-heading">Active Services:</h1>
 
-      <!-- ПРОЕКТ 2 -->
-      <article class="card" data-url="https://example.org">
-        <div class="card-header">
-          <h2 class="card-title">Второй научный проект</h2>
-          <span class="badge">Проверка связи...</span>
-        </div>
-        <p class="card-desc">
-          Краткое описание второго ресурса, базы наблюдений, таксономического каталога или картографического модуля.
-        </p>
-        <a href="https://example.org" class="btn main-link" target="_blank" rel="noopener">Перейти к проекту →</a>
-        
-        <div class="alert">
-          <strong>Сервер временно недоступен.</strong> Узел не отвечает на запросы. 
-          Вы можете перейти на <a href="https://example.org" target="_blank" rel="noopener">резервное зеркало</a> или повторить попытку позже.
-        </div>
-      </article>
+      <div class="projects-grid">
+        <!-- PROJECT 1: IS L.II -->
+        <article class="project-card" data-url="https://kpabg.ru">
+          <div class="card-header">
+            <h2 class="card-title">Information System L.II</h2>
+            <span class="badge">Checking status...</span>
+          </div>
+          <p class="card-desc">
+            A full-cycle biological data management tool (data entry, storage, organization and linking, search, analysis, and output as specimen labels or datasets) for any data type from any source, without restrictions by collection, region, country, or taxonomic group of organisms.
+          </p>
+          <div class="card-actions">
+            <a href="https://kpabg.ru" class="btn btn-primary main-link" target="_blank" rel="noopener">Open IS L.II →</a>
+          </div>
+          <div class="alert">
+            <strong>Server temporarily unavailable.</strong> Scheduled maintenance is underway or the node is unreachable. Please wait 15–30 minutes or use the <a href="https://example.org" target="_blank" rel="noopener">backup mirror</a>.
+          </div>
+        </article>
+
+        <!-- PROJECT 2: BiKe -->
+        <article class="project-card" data-url="https://baumbike.org">
+          <div class="card-header">
+            <h2 class="card-title">BiKe (Biotas and Keys)</h2>
+            <span class="badge">Checking status...</span>
+          </div>
+          <p class="card-desc">
+            A platform for managing unstructured biological data, narrative content, dichotomous identification keys, and regional biotas (currently featuring the lichen biota of the Murmansk Region and lichen identification keys).
+          </p>
+          <div class="card-actions">
+            <a href="https://baumbike.org" class="btn btn-primary main-link" target="_blank" rel="noopener">Open BiKe →</a>
+          </div>
+          <div class="alert">
+            <strong>Server temporarily unavailable.</strong> The host is not responding to requests. Please try again later or switch to the <a href="https://example.org" target="_blank" rel="noopener">backup server</a>.
+          </div>
+        </article>
+      </div>
     </section>
 
-    <footer>
-      Экстренная связь с администратором: <a href="mailto:admin@example.com" style="color: inherit;">admin@example.com</a>
-    </footer>
-  </main>
+    <section id="about" class="overview-section">
+      <div class="section-eyebrow">Project Overview</div>
+      <fieldset class="home-info-fieldset">
+        <legend class="home-info-legend">System Infrastructure Solutions for Biological Institutions (SISBI)</legend>
+        <div class="about-content">
+          <p>
+            The goal of <strong>SISBI</strong> (working title) is to ensure the uninterrupted, long-term operation of a self-sustaining suite of services essential for the daily work of biological institutions and individual researchers. The project is designed for scientific collections, laboratories, regional biodiversity and global taxonomy research groups, monitoring and Red Data Book initiatives, conservation organizations, and independent experts.
+          </p>
+          <p>Currently, SISBI consists of:</p>
+          <ul class="about-list">
+            <li>
+              <strong>Full-cycle structured data management service — Information System L.II</strong> (<a href="https://kpabg.ru" target="_blank" rel="noopener">kpabg.ru</a>)<br>
+              Supports data import, entry, editing, linking, and storage for collection specimens, field observations, and literature records, as well as generating custom datasets and specimen labels.
+              <ul class="about-sublist">
+                <li>Adopted by 7 institutions: SMR (Samara, Russia), KPABG, INEP, KAND (Murmansk Region, Russia), PZV (Karelia, Russia), SYKO (Syktyvkar, Russia), and JCUCC (USA).</li>
+                <li>Active biological collections: 21.</li>
+                <li>Active researcher users: 30.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Unstructured data management service — BiKe (Biotas and Keys)</strong> (<a href="https://baumbike.org" target="_blank" rel="noopener">baumbike.org</a>)<br>
+              A platform for managing narrative content, dichotomous identification keys, and regional biotas. Currently, the system is being populated with a regional lichen biota (Murmansk Region) and lichen identification keys.
+            </li>
+          </ul>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="contacts" class="overview-section" style="margin-bottom: 0;">
+      <div class="section-eyebrow">Support &amp; Inquiries</div>
+      <fieldset class="home-info-fieldset">
+        <legend class="home-info-legend">Contacts</legend>
+        <div class="about-content">
+          <p>
+            For any questions, access requests, or technical inquiries, please write to the administrator: 
+            <a href="mailto:islingsup@google.com"><strong>islingsup@google.com</strong></a>
+          </p>
+        </div>
+      </fieldset>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-copy">
+        <strong>SISBI</strong> — System Infrastructure Solutions for Biological Institutions
+      </div>
+      <div>
+        Emergency Admin Contact: <a href="mailto:islingsup@gmail.com">islingsup@gmail.com</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     async function checkServer(card) {
@@ -189,28 +464,28 @@ RU:
       const mainLink = card.querySelector('.main-link');
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000); // Таймаут 5 секунд
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
 
       try {
-        // Добавляем случайный параметр, чтобы браузер не брал ответ из кэша
         const pingUrl = url + (url.includes('?') ? '&' : '?') + '_ping=' + Date.now();
         await fetch(pingUrl, { mode: 'no-cors', signal: controller.signal, cache: 'no-store' });
-        
+
         clearTimeout(timeoutId);
-        badge.textContent = 'Доступен';
+        badge.textContent = 'Online';
         badge.classList.add('online');
       } catch (error) {
         clearTimeout(timeoutId);
-        badge.textContent = 'Недоступен';
+        badge.textContent = 'Offline';
         badge.classList.add('offline');
         alertBox.classList.add('visible');
         mainLink.classList.add('disabled');
-        mainLink.textContent = 'Основной сервер недоступен';
+        mainLink.textContent = 'Server Unavailable';
       }
     }
 
-    document.querySelectorAll('.card[data-url]').forEach(checkServer);
+    document.querySelectorAll('.project-card[data-url]').forEach(checkServer);
   </script>
 </body>
 </html>
+
 
